@@ -1,0 +1,209 @@
+:root{
+  /* Your requested casing colors */
+  --case:  #B7A3E3;
+  --case2: #FDCFFA;
+
+  --ink: #2a1f3a;
+
+  /* LCD */
+  --lcd: #f6f2ff;
+  --lcdBorder: rgba(42,31,58,.18);
+
+  /* Keys */
+  --key:  #ffffff;
+  --key2: #f8f4ff;
+  --keyInk:#2a1f3a;
+
+  /* Accent */
+  --op:  #8b6fd4;
+  --op2: #7355c7;
+
+  /* Solar panel */
+  --solar1: #3d344d;
+  --solar2: #2f293b;
+
+  --shadow: rgba(0,0,0,.22);
+  --inner: rgba(255,255,255,.45);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  display:grid;
+  place-items:center;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f3efff;
+  color: var(--ink);
+}
+
+.wrap{ padding: 18px; }
+
+/* Wider “physical calculator” frame */
+.calc{
+  width: min(520px, 96vw);
+  border-radius: 30px;
+  padding: 22px 24px 20px;
+  background: linear-gradient(180deg, var(--case2), var(--case));
+  box-shadow: 0 26px 52px rgba(0,0,0,.28);
+  border: 3px solid rgba(42,31,58,.14);
+}
+
+/* LCD block at top */
+.lcd{
+  background: var(--lcd);
+  border-radius: 18px;
+  border: 3px solid var(--lcdBorder);
+  padding: 16px 18px 18px;
+  box-shadow: inset 0 3px 0 var(--inner);
+}
+
+.mini{
+  min-height: 16px;
+  font-size: 12px;
+  opacity: .7;
+  text-align: right;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+.display{
+  margin-top: 8px;
+  text-align: right;
+  font-weight: 900;
+  font-size: 54px;
+  letter-spacing: 1px;
+  user-select:none;
+}
+
+/* === BELOW SCREEN STRIP (THIS IS THE PART YOU ASKED FOR) === */
+.midStrip{
+  margin-top: 14px;
+  padding: 10px 10px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.14);
+  border: 2px solid rgba(42,31,58,.10);
+
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Black/solar box BELOW LCD, LEFT side */
+.solarBelow{
+  height: 38px;
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.12), rgba(0,0,0,.06)),
+    linear-gradient(90deg, var(--solar1) 0%, var(--solar2) 50%, var(--solar1) 100%);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.10);
+  position: relative;
+  overflow: hidden;
+}
+.solarBelow::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,.12) 0px,
+      rgba(255,255,255,.12) 2px,
+      rgba(0,0,0,0) 8px
+    );
+  opacity:.22;
+}
+
+/* Middle brand like the image */
+.brandBlock .logo{
+  font-weight: 900;
+  letter-spacing: .6px;
+  font-size: 18px;
+  line-height: 1;
+}
+.brandBlock .sub{
+  font-size: 11px;
+  opacity: .8;
+  margin-top: 3px;
+  letter-spacing: .3px;
+}
+
+/* Optional ON/AC pill (visual only) */
+.onac{
+  border: 0;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 900;
+  background: #451c8b;
+  color: #fff;
+  box-shadow: 0 8px 16px rgba(0,0,0,.18), inset 0 2px 0 rgba(255,255,255,.25);
+}
+
+
+.keys{
+  margin-top: 18px;
+  padding: 0 6px;
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.key{
+  height: 78px;
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--key), var(--key2));
+  color: var(--keyInk);
+  font-size: 34px;
+  font-weight: 700;
+  cursor:pointer;
+  box-shadow:
+    0 10px 16px rgba(0,0,0,.16),
+    inset 0 2px 0 rgba(255,255,255,.65);
+  transition: transform .05s ease, filter .15s ease;
+}
+.key:active{ transform: translateY(1px); filter: brightness(0.99); }
+
+.fn{
+  color: var(--op);
+  font-weight: 800;
+}
+
+.op{
+  color: var(--op);
+  font-size: 40px;
+  font-weight: 900;
+}
+
+.eqTall{
+  background: linear-gradient(180deg, var(--op), var(--op2));
+  color: white;
+  font-weight: 900;
+  grid-row: 4 / span 2;
+  grid-column: 4;
+  height: auto;
+  font-size: 44px;
+  box-shadow:
+    0 14px 22px rgba(0,0,0,.18),
+    inset 0 2px 0 rgba(255,255,255,.25);
+}
+
+.hint{
+  margin-top: 12px;
+  text-align:center;
+  font-size: 12px;
+  opacity: .75;
+}
+
+@media (max-width: 520px){
+  .midStrip{
+    grid-template-columns: 1fr;
+    gap: 10px;
+    text-align: center;
+  }
+  .solarBelow{ height: 34px; }
+  .onac{ justify-self: center; }
+}

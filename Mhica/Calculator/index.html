@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elec Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="wrap">
+    <section class="calc" aria-label="Calculator">
+
+      <!-- LCD Display (top) -->
+      <div class="lcd">
+        <div id="mini" class="mini"> </div>
+        <div id="display" class="display" aria-live="polite">0</div>
+      </div>
+
+   
+      <div class="midStrip" aria-hidden="true">
+        <div class="solarBelow"></div>
+
+        <div class="brandBlock">
+         
+          
+        </div>
+
+  
+        <button class="onac" type="button" tabindex="-1" aria-hidden="true">ON/AC</button>
+      </div>
+
+
+      <div class="keys" role="group" aria-label="Calculator keys">
+
+        <button class="key fn" data-action="clear">C</button>
+        <button class="key fn" data-op="/">÷</button>
+        <button class="key fn" data-op="*">×</button>
+        <button class="key fn" data-action="back" title="Backspace">⌫</button>
+
+        <!-- Row 2 -->
+        <button class="key" data-num="7">7</button>
+        <button class="key" data-num="8">8</button>
+        <button class="key" data-num="9">9</button>
+        <button class="key op" data-op="-">−</button>
+
+        <!-- Row 3 -->
+        <button class="key" data-num="4">4</button>
+        <button class="key" data-num="5">5</button>
+        <button class="key" data-num="6">6</button>
+        <button class="key op" data-op="+">+</button>
+
+        <!-- Row 4 -->
+        <button class="key" data-num="1">1</button>
+        <button class="key" data-num="2">2</button>
+        <button class="key" data-num="3">3</button>
+        <button class="key eqTall" data-action="equals">=</button>
+
+        <!-- Row 5 -->
+        <button class="key fn" data-action="percent">%</button>
+        <button class="key" data-num="0">0</button>
+        <button class="key" data-action="dot">.</button>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

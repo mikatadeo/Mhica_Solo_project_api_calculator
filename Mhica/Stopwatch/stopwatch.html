@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stopwatch</title>
+  <link rel="stylesheet" href="stopwatch.css" />
+</head>
+<body>
+
+  <main class="wrap">
+    <section class="sw" aria-label="Stopwatch">
+      <header class="top">
+        <div class="brand">
+          
+          
+        </div>
+        <div class="pill" aria-hidden="true"></div>
+      </header>
+
+      <div class="displayShell">
+        <div id="time" class="time" aria-live="polite">00:00.00</div>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="btn op">START</button>
+        <button id="stopBtn" class="btn op" disabled>STOP</button>
+        <button id="resetBtn" class="btn fn">RESET</button>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="stopwatch.js"></script>
+</body>
+</html>

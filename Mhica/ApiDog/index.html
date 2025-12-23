@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RandomDog Retriever</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <main class="app" aria-label="RandomDog Retriever App">
+    <header class="topbar">
+      <!-- LEFT: Bobby + Brand (same topbar level) -->
+      <div class="topbar__left">
+        <!-- Bobby Overseer -->
+        <aside class="bobby" aria-label="Bobby the overseer">
+          <div class="bobby__frame">
+            <!-- Put bobby.jpg beside your index.html -->
+            <img class="bobby__img" src="bobby.jpg" alt="Bobby the dog" />
+            <div class="bobby__shine" aria-hidden="true"></div>
+          </div>
+
+          <div class="bobby__tag" aria-hidden="false">
+            <span class="bobby__name">Bob</span>
+            <span class="bobby__role">Overseer</span>
+          </div>
+        </aside>
+
+        <!-- Brand -->
+        <div class="brand brand__stack">
+          <div class="brand__title">RandomDog Retriever</div>
+          <div class="brand__subtitle">Fetch random dog images/videos via RandomDog API</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Actions -->
+      <div class="topbar__actions">
+        <button class="btn ghost" id="themeBtn" type="button" aria-label="Toggle theme">
+          Toggle Theme
+        </button>
+      </div>
+    </header>
+
+    <!-- Controls -->
+    <section class="controls" aria-label="Search and controls">
+      <div class="control-grid">
+        <!-- Search bar (required) -->
+        <div class="field">
+          <label for="extInput">Search (extensions)</label>
+          <input
+            id="extInput"
+            class="input"
+            type="text"
+            placeholder="e.g., jpg,png,gif or mp4"
+            autocomplete="off"
+          />
+          <small class="hint">
+            Tip: Use comma-separated extensions. Example: <b>jpg,png,gif</b>
+          </small>
+        </div>
+
+        <!-- Dropdown (required) -->
+        <div class="field">
+          <label for="modeSelect">Mode</label>
+          <select id="modeSelect" class="select">
+            <option value="include" selected>Include only these extensions</option>
+            <option value="filter">Filter (exclude) these extensions</option>
+          </select>
+          <small class="hint">Choose whether your input is allowed or blocked.</small>
+        </div>
+
+        <div class="field">
+          <label for="typeSelect">Media Type</label>
+          <select id="typeSelect" class="select">
+            <option value="any" selected>Any</option>
+            <option value="image">Images only</option>
+            <option value="video">Videos only</option>
+          </select>
+          <small class="hint">Project displays images or videos in cards.</small>
+        </div>
+
+        <div class="field">
+          <label for="countInput">How many to fetch</label>
+          <input id="countInput" class="input" type="number" min="1" max="24" value="6" />
+          <small class="hint">1–24 (keeps UI fast and clean).</small>
+        </div>
+      </div>
+
+      <div class="btnrow">
+        <button class="btn primary" id="fetchBtn" type="button">Fetch Dogs</button>
+        <button class="btn" id="moreBtn" type="button">Load More</button>
+        <button class="btn danger ghost" id="clearBtn" type="button">Clear Results</button>
+      </div>
+    </section>
+
+    <!-- Status / Errors -->
+    <section class="status" aria-label="Status and errors">
+      <div class="loading" id="loading" role="status" aria-live="polite" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <div class="loading__text">Loading…</div>
+      </div>
+
+      <!-- Error container (required) -->
+      <div class="error" id="errorBox" role="alert" aria-live="assertive" hidden></div>
+    </section>
+
+    <!-- Results container (required) -->
+    <section class="results" aria-label="Results">
+      <div class="results__header">
+        <h2 class="results__title">Results</h2>
+        <div class="results__meta" id="resultsMeta">No results yet.</div>
+      </div>
+
+      <div class="grid" id="resultsGrid"></div>
+    </section>
+
+    <!-- Favorites (bonus) -->
+    <section class="favorites" aria-label="Favorites">
+      <div class="favorites__header">
+        <h2 class="favorites__title">Favorites</h2>
+        <button class="btn ghost" id="clearFavBtn" type="button">Clear Favorites</button>
+      </div>
+      <div class="favorites__list" id="favList"></div>
+    </section>
+
+    <!-- Footer with credits (required) -->
+    <footer class="footer">
+      <div>
+        Credits: Dog media from <span class="mono">random.dog</span> API
+      </div>
+      <div class="footer__links">
+        <a href="https://random.dog/" target="_blank" rel="noreferrer">API Source</a>
+        <span>•</span>
+        <a href="https://github.com/adenflorian/random.dog" target="_blank" rel="noreferrer">API Repo</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
